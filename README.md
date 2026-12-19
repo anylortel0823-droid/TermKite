@@ -1,6 +1,8 @@
 # TermKite 学期风筝
 
-[English](README.en.md)　·　[下载与启动](docs/安装与交换.md)　·　[演示](docs/展示素材.md)　·　[构建](docs/构建.md)　·　[实测范围](docs/测试报告.md)　·　[更新记录](CHANGELOG.md)
+**[下载 Android APK][tk-android]**　·　**[下载 Windows x64 安装包][tk-windows]**　·　[预发布版 v1.1.0-beta.2 · 全部文件][tk-release]
+
+[English](README.en.md)　·　[安装说明](docs/安装与交换.md)　·　[演示](docs/展示素材.md)　·　[构建](docs/构建.md)　·　[实测范围](docs/测试报告.md)　·　[更新记录](CHANGELOG.md)
 
 ![纸风筝越过湖边教学楼。TermKite，离线课程资料库与作业管理](docs/images/hero.jpg)
 
@@ -10,18 +12,18 @@
 
 TermKite 为大学生设计。Android 和 Windows 各自保留本地副本，在同一可互访的局域网按选定范围双向同步。无需账号、自建服务器或付费 API。
 
-## 第一次用
+## 下载与安装
 
-在 GitHub 的 **Releases** 打开预发布版本，展开 **Assets**，按设备选一个附件。**Code → Download ZIP** 提供的是源码，修改程序请看[构建指南](docs/构建.md)。
+按设备选择下载。安装前可用 [SHA-256 校验清单][tk-checksums] 核对文件。GitHub 的 **Code → Download ZIP** 提供[项目源码](docs/构建.md)。
 
-| 设备 | 选这个文件 | 启动与交换 |
+| 设备 | 直接下载 | 使用说明 |
 | --- | --- | --- |
-| Android 9+ | `TermKite-1.1.0-beta.2-Android.apk` | 安装后从相册或文件管理器分享。支持与 Windows 直接同步 |
-| Windows 10/11 x64 | `TermKite-1.1.0-beta.2.fix.1-Windows-x64-Setup.exe` | 安装后拖入文件或监看下载目录。Java 已内置 |
-| Mac 等电脑试用 | `TermKite-Portable.zip` | 解压后用浏览器打开 HTML。含中文图片识别，手动导入导出备份 |
-| iPhone 兼容试验 | `TermKite-Portable-Lite.zip` | 用支持 JavaScript 的本地 HTML 查看器导入。轻量版不含图片识别 |
+| Android 9+ | [APK · 41.6 MiB][tk-android] | 安装后从相册或文件管理器分享，可与 Windows 直接同步 |
+| Windows 10/11 x64 | [EXE · 78.6 MiB][tk-windows] | fix.1 修复版，内置 Java，需 .NET Framework 4.8 和 WebView2。安装器未签名 |
+| Mac 等电脑试用 | [离线版 ZIP · 22.6 MiB][tk-portable] | 解压后用浏览器打开 HTML，含中文图片识别，手动交换备份 |
+| iPhone 兼容试验 | [轻量版 ZIP · 5.8 MiB][tk-lite] | 解压后用支持 JavaScript 的本地 HTML 查看器导入，不含图片识别 |
 
-> **预发布测试阶段**　已在一台真实安卓手机和 Windows 11 上走通系统分享、手机热点手动配对、电脑搜图组包和手机收回提交稿。真机彻底断网、自动发现、微信与 QQ 单独分享、Mac 和 iPhone 仍待实测。没有单独的 Mac 或 iOS 安装包。Windows 安装器未签名，请核对来源和校验值。升级前把完整备份保存在书架之外。
+> **预发布测试阶段**　已在一台真实安卓手机和 Windows 11 上走通系统分享、手机热点手动配对、电脑搜图组包和手机收回提交稿。真机彻底断网、自动发现、微信与 QQ 单独分享、Mac 和 iPhone 仍待实测。没有单独的 Mac 或 iOS 安装包。升级前把完整备份保存在书架之外。
 
 [运行环境、升级与常见问题](docs/安装与交换.md) · [版本与源码对应表](docs/releases/首次公开预览.md) · [附件校验](docs/releases/附件校验.md) · [单文件版详情](portable/README.md)
 
@@ -90,3 +92,10 @@ python test/run.py
 项目自有代码按 [MIT](LICENSE) 许可提供。模型权重、字体、PDF 组件、WebView2 和 OpenJDK 各有独立条款。再分发 Windows 客户端时请同时保留匹配的运行时源码与声明。
 
 [安装版声明](notices/00-第三方声明.md) · [单文件版声明](portable/public/notices/overview.txt) · [图形与字体](docs/插画与字体.md) · [演示素材](docs/展示素材.md)
+
+[tk-release]: https://github.com/anylortel0823-droid/TermKite/releases/tag/v1.1.0-beta.2
+[tk-android]: https://github.com/anylortel0823-droid/TermKite/releases/download/v1.1.0-beta.2/TermKite-1.1.0-beta.2-Android.apk
+[tk-windows]: https://github.com/anylortel0823-droid/TermKite/releases/download/v1.1.0-beta.2/TermKite-1.1.0-beta.2.fix.1-Windows-x64-Setup.exe
+[tk-portable]: https://github.com/anylortel0823-droid/TermKite/releases/download/v1.1.0-beta.2/TermKite-Portable.zip
+[tk-lite]: https://github.com/anylortel0823-droid/TermKite/releases/download/v1.1.0-beta.2/TermKite-Portable-Lite.zip
+[tk-checksums]: https://github.com/anylortel0823-droid/TermKite/releases/download/v1.1.0-beta.2/SHA256SUMS.txt

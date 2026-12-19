@@ -1,5 +1,7 @@
 # TermKite
 
+**[Download Android APK][tk-android]** · **[Download Windows x64 installer][tk-windows]** · [All files for v1.1.0-beta.2 (pre-release)][tk-release]
+
 [简体中文](README.md) · [Watch the demo](docs/demo/TermKite.mp4) · [Build guide in Chinese](docs/构建.md) · [Test report](docs/测试报告.md) · [License](LICENSE)
 
 ![TermKite, an offline course library and assignment organizer for Android and Windows](docs/images/hero.jpg)
@@ -22,20 +24,20 @@ The user interface is in Simplified Chinese. Both apps work independently. No ac
 
 ## Try the beta
 
-Open **Releases → Assets** for **1.1.0-beta.2**. Select a program below and check its SHA-256 against the release manifest. GitHub's **Download ZIP** contains source code.
+Choose a download below and verify it against the [SHA-256 checksums][tk-checksums]. GitHub’s **Code → Download ZIP** provides the [source code](docs/构建.md).
 
-| Platform | Asset |
-| --- | --- |
-| Android 9+, arm64-v8a, armeabi-v7a or x86_64 | `TermKite-1.1.0-beta.2-Android.apk` |
-| Windows 10/11 x64, .NET Framework 4.8 and WebView2 | `TermKite-1.1.0-beta.2.fix.1-Windows-x64-Setup.exe` |
-| Mac or desktop browser trial | `TermKite-Portable.zip` with offline Chinese OCR |
-| iPhone compatibility trial | `TermKite-Portable-Lite.zip` without OCR, requires a local HTML viewer that runs JavaScript |
+| Platform | Direct download | Requirements and notes |
+| --- | --- | --- |
+| Android 9+ | [APK · 41.6 MiB][tk-android] | arm64-v8a, armeabi-v7a or x86_64 |
+| Windows 10/11 x64 | [EXE · 78.6 MiB][tk-windows] | Unsigned fix.1 installer. Requires .NET Framework 4.8 and WebView2. Java is bundled. |
+| Mac and other desktop browsers (trial) | [Portable ZIP · 22.6 MiB][tk-portable] | Includes offline Chinese OCR. |
+| iPhone compatibility trial | [Lite ZIP · 5.8 MiB][tk-lite] | Requires a local HTML viewer that runs JavaScript. No OCR. |
 
 The two [portable editions](portable/README.md) open directly from a local HTML file after extraction. Browser data can disappear if the file is moved, the viewer changes or site data is removed. Full and Lite may share one library in the same browser profile. Use an empty, separate profile for demonstrations. Test reopening and exporting a backup with fictional documents first. Only the Android and Windows apps support automatic LAN sync. Portable editions exchange `.shelf.zip` manually. They have been tested on Chrome and WebKit on Windows. Real Mac and iPhone compatibility remains unverified.
 
 For the shipped APK use the beta.2 source asset. The Windows installer uses beta.2.fix.1. This repository contains the patched shared core, plus the portable.1 source under `portable/`. See the [release matrix](docs/releases/首次公开预览.md).
 
-The APK is signed. The Windows installer does not have an Authenticode signature. If WebView2 is missing, the installer offers Microsoft's online bootstrapper. The bundled JVM runs with the desktop app.
+The APK is signed. If WebView2 is missing, the Windows installer offers Microsoft's online bootstrapper.
 
 For a quick tour, import `TermKite-1.1.0-beta.2-sample.shelf.zip` through Settings → Restore in an empty test library. This merges 15 fictional documents and their collections into the current library. The sample deadlines are illustrative.
 
@@ -75,3 +77,10 @@ Look in `release/`. A first build makes a local Android signing key in `private/
 See the [design and upstream references](docs/技术设计与上游.md), [data handling](PRIVACY.md), [security reporting](SECURITY.md) and [contribution guide](CONTRIBUTING.md).
 
 Original project code is distributed under the [MIT License](LICENSE). Models, fonts, runtimes and third-party components have [separate terms](notices/00-第三方声明.md). When redistributing the Windows package, include the matching OpenJDK sources and notices.
+
+[tk-release]: https://github.com/anylortel0823-droid/TermKite/releases/tag/v1.1.0-beta.2
+[tk-android]: https://github.com/anylortel0823-droid/TermKite/releases/download/v1.1.0-beta.2/TermKite-1.1.0-beta.2-Android.apk
+[tk-windows]: https://github.com/anylortel0823-droid/TermKite/releases/download/v1.1.0-beta.2/TermKite-1.1.0-beta.2.fix.1-Windows-x64-Setup.exe
+[tk-portable]: https://github.com/anylortel0823-droid/TermKite/releases/download/v1.1.0-beta.2/TermKite-Portable.zip
+[tk-lite]: https://github.com/anylortel0823-droid/TermKite/releases/download/v1.1.0-beta.2/TermKite-Portable-Lite.zip
+[tk-checksums]: https://github.com/anylortel0823-droid/TermKite/releases/download/v1.1.0-beta.2/SHA256SUMS.txt

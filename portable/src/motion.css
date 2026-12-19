@@ -1,0 +1,167 @@
+
+/* Motion changes the view, never the time an action takes. A tab's underline
+   lives inside its scroll container and follows it without pointer listeners. */
+:root{--fold:cubic-bezier(.2,.76,.19,1);--settle:cubic-bezier(.25,.72,.24,1)}
+.rail,.filters,.task-nav{position:relative}
+.rail[data-traced]>button.active:before,.bottom[data-traced]>button.active:before,
+.task-nav[data-traced] button.active:after,.filters[data-traced] button.active:after{display:none}
+.rail[data-traced]:after,.bottom[data-traced]:after,.task-nav[data-traced]:after,.filters[data-traced]:after{
+ content:"";position:absolute;left:0;bottom:0;width:var(--trace-w);height:2px;
+ transform:translate3d(var(--trace-x),var(--trace-y),0);
+ background:var(--red);pointer-events:none;z-index:2
+}
+.rail[data-traced]:after{
+ width:5px;height:var(--trace-h);top:0;bottom:auto;
+ clip-path:polygon(0 0,100% 0,100% 86%,0 100%)
+}
+.task-nav[data-traced]:after{bottom:-1px}
+.bottom[data-traced]:after{top:-1px;bottom:auto}
+.bottom{position:relative}
+.travelling-print{
+ position:fixed;z-index:12;inset:0 auto auto 0;display:block;pointer-events:none;
+ box-shadow:0 0 0 2px #fff6df,0 12px 28px -5px #2013014d;border-radius:2px;will-change:transform,opacity
+}
+.shade,.panel,.card,.panel.drawer{animation:none}
+.veil-leave-active,.tray-leave-active{pointer-events:none}
+.loose-leaf,.breeze,.wake{opacity:0}
+.in-flight,.v-sun,.v-lamp,.foil .corona,.foil .shimmer,.kite-symbol{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ .rail[data-traced]:after,.bottom[data-traced]:after,.filters[data-traced]:after,.task-nav[data-traced]:after{
+  transition:transform .29s var(--fold),width .26s var(--fold),height .24s var(--fold)
+ }
+ .btn,.icon,.chip,.switch button,.bottom button.plus,.motion-choice i,.postmark{
+  transition:color .18s,background-color .18s,border-color .18s,box-shadow .22s,transform .19s var(--fold)
+ }
+ .btn:active:not(:disabled),.icon:active:not(:disabled),.chip:active,.bottom .plus:active{transform:translateY(1px) scale(.97)}
+ .row,.menu>button,.quick>button,.shortcuts button,.assignment,.edition-main,.next-task{transition:background-color .18s,border-color .18s,color .15s,box-shadow .18s}
+ .row:active,.menu>button:active,.assignment:active,.shortcuts button:active{background-color:#e2e8e5}
+ .motion-choice i:after,.search-box:after{transition:transform .29s var(--fold)}
+ .sidebar .rail button.active svg,.bottom button.active svg{animation:press-ink .38s var(--fold)}
+ .bottom button.plus>svg,header .btn.primary>svg{transition:transform .3s var(--fold)}
+ .collecting .bottom .plus>svg,.collecting header .btn.primary>svg{transform:rotate(45deg)}
+ .check.chosen svg,.star[fill=currentColor]{animation:press-ink .33s var(--fold)}
+ .check.chosen{transition:background .16s}
+ .working .device-icon i,.working .sync-badge i{animation:sync-wave 1.6s ease-out infinite}
+ .snippet mark{animation:highlight .42s var(--fold) both;background-image:linear-gradient(#f8daa0,#f8daa0);background-color:transparent;background-repeat:no-repeat}
+ /* A short arrival. No forever animation on menus, illustrations or book covers. */
+ .app>.sidebar .kite-symbol,.compact.brand .kite-symbol{animation:kite-in .64s var(--settle)}
+ .sky-motion .loose-leaf{animation:slip 3.9s .15s linear both}
+ .sky-motion .breeze{stroke-dasharray:52 190;animation:air 2.8s .21s ease-out both}
+ .sky-motion .wake{animation:wake 3.5s .1s ease-in-out both}
+ .v-sun{animation:sun-up .82s var(--settle)}
+ .v-flock{animation:crossing 1.25s var(--settle)}
+ .v-lamp{animation:light-on .68s var(--settle);transform-origin:30% 12%}
+ .v-steam{animation:steam 2.5s .16s ease-in-out both}
+ .ticket .flight-path>path{animation:draw-string 1.55s var(--fold)}
+ .ticket .in-flight{animation:fly .9s var(--settle)}
+ .ticket .stub,.submission-record{transition:background-color .28s,color .24s}
+ .postmark.fresh{animation:seal .52s .07s cubic-bezier(.2,.78,.27,1) both}
+ .paper-stack:before,.paper-stack:after,.paper-stack i,
+ .packet-folder:after,.packet-print,.shortcuts button>svg,.assignment>svg,.next-task>svg,.text-btn>svg,.menu>button>svg,
+ .back svg,.doc-actions .btn svg{transition:transform .32s var(--fold)}
+ .cover-card .cover{transition:transform .42s var(--fold),box-shadow .42s var(--fold)}
+ .cover-card:active .cover:not(.mini){transform:rotateY(-9deg) translateY(-2px)}
+ .assignment:active .packet-print{transform:perspective(360px) rotateX(-14deg)}
+ .assignment:active .packet-folder:after{transform:translateY(-5px) rotate(-4deg)}
+ .shade{animation:shade-in .24s var(--fold)}
+ .panel,.card{animation:card-in .3s var(--fold)}
+ .panel.drawer{animation:leaf-in .36s var(--fold)}
+ .panel-add .menu>button{animation:line-in .28s .04s var(--fold) backwards}
+ .panel-add .menu>button:nth-child(2){animation-delay:.07s}
+ .panel-add .menu>button:nth-child(3){animation-delay:.10s}
+ .veil-leave-active.shade{animation:shade-out .18s ease-in both}
+ .veil-leave-active .panel,.veil-leave-active .card{animation:card-out .17s ease-in both}
+ .veil-leave-active .panel.drawer{animation:leaf-out .18s ease-in both}
+ .batch,.toast{animation:tray-in .3s var(--fold)}
+ .tray-leave-active{animation:tray-out .15s ease-in both}
+ .drag{animation:shade-in .16s ease-out}
+ .drag>div{animation:card-in .32s var(--fold)}
+}
+@media(hover:hover){
+ .sidebar button:not(.active):hover{background:#ffffff13;color:#fffefa}
+ .sidebar .side-footer>button.device:hover{background:#ffffff09}
+ .app header .btn.primary:hover:not(:disabled),.app .welcome .btn.primary:hover:not(:disabled){background:#a73517;border-color:#a73517}
+ .app .btn.primary:hover:not(:disabled){background:#214d65;border-color:#214d65}
+ .app .submission-record:not(.done) .btn:hover:not(:disabled){background:#a3311a;border-color:#a3311a}
+ .assignment:hover,.shortcuts button:hover,.next-task:hover{background-color:#f0ecdf}
+ .row:hover{background-color:#eef0e9;box-shadow:inset 2px 0 #45695e5e}
+ .row.selected:hover{background-color:#dbe7e2}
+ .filters button:hover{color:var(--rust);background:none}
+ .edition:hover{background:#f5f1e7}
+ .stub-body .btn:hover{background:#fff4cc}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .cover-card:is(:hover,:focus-visible) .cover:not(.mini){
+  transform:translateY(-5px) rotateY(-12deg) rotateX(1deg);
+  box-shadow:1px 2px #fffaed,0 3px #92795975,0 4px #fffced,0 5px var(--cover),5px 18px 20px -9px #37230b80
+ }
+ .cover-card:is(:hover,:focus-visible) .cover:not(.mini):after{animation:foil-pass .88s var(--fold)}
+ .cover-card:is(:hover,:focus-visible) .foil{animation:catch-light 1.2s ease-out}
+ .cover-card:is(:hover,:focus-visible) .etch{stroke-dasharray:.26 1.08;animation:trace-plate 1.1s var(--settle)}
+ .cover-card:is(:hover,:focus-visible) .corona{animation:corona 1.1s var(--settle)}
+ .cover-card:hover .shimmer{animation:press-ink .68s var(--fold)}
+ .assignment:is(:hover,:focus-visible) .packet-print{transform:perspective(300px) rotateX(-17deg)}
+ .assignment:is(:hover,:focus-visible) .packet-folder:after{transform:translateY(-6px) rotate(-5deg)}
+ .edition-main:hover .paper-stack:before{transform:rotate(-19deg) translate(-6px,-1px)}
+ .edition-main:hover .paper-stack i{transform:rotate(11deg) translate(6px,-2px)}
+ .assignment:hover>svg,.next-task:hover>svg,.shortcuts button:hover>svg:last-child,
+ .text-btn:hover>svg:last-child,.menu>button:hover>svg:last-child:not(:only-child){transform:translateX(3px)}
+ .back:hover svg{transform:translateX(-3px)}
+ .menu>button:hover>svg:first-child,.shortcuts button:hover>svg:first-child{transform:translateY(-2px) rotate(-5deg)}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+ .panel:not(.drawer){animation:sheet-in .36s var(--fold)}
+ .veil-leave-active .panel:not(.drawer){animation:sheet-out .18s ease-in both}
+ .panel.drawer{animation:mobile-in .3s var(--settle)}
+ .veil-leave-active .panel.drawer{animation:mobile-out .16s ease-in both}
+ .batch{animation:sheet-in .3s var(--fold)}
+ .batch.tray-leave-active{animation:sheet-out .16s ease-in both}
+}
+@keyframes press-ink{0%{transform:scale(.83)}52%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes sync-wave{0%{outline:0 solid #47987e9c}100%{outline:7px solid #47987e00}}
+@keyframes highlight{from{background-size:0% 100%}to{background-size:100% 100%}}
+@keyframes kite-in{from{transform:translate(-7px,6px) rotate(-16deg);opacity:.4}65%{transform:rotate(4deg)}to{transform:none;opacity:1}}
+@keyframes slip{
+ 0%{transform:translate(583px,163px) rotate(-24deg) scale(.44);opacity:0}
+ 14%{transform:translate(569px,190px) rotate(-15deg) scale(.58);opacity:.9}
+ 29%{transform:translate(540px,204px) rotate(17deg) scale(.68,.26)}
+ 49%{transform:translate(555px,227px) rotate(24deg) scale(.78,.72)}
+ 66%{transform:translate(546px,239px) rotate(-5deg) scale(.7,.48);opacity:.96}
+ 83%{transform:translate(515px,248px) rotate(-20deg) scale(.8,.24)}
+ 100%{transform:translate(488px,278px) rotate(-25deg) scale(.88);opacity:0}
+}
+@keyframes air{0%{opacity:0;stroke-dashoffset:47}37%{opacity:.82}100%{opacity:0;stroke-dashoffset:-135}}
+@keyframes wake{0%,100%{opacity:0;transform:translateX(-8px)}33%,72%{opacity:.96;transform:translateX(7px)}55%{opacity:.1;transform:translateX(3px)}}
+@keyframes sun-up{from{transform:translateY(23px);opacity:.15}to{transform:none;opacity:1}}
+@keyframes crossing{from{transform:translate(-30px,6px);opacity:.1}to{transform:none;opacity:1}}
+@keyframes light-on{from{transform:rotate(-9deg)}62%{transform:rotate(3deg)}to{transform:none}}
+@keyframes steam{0%,100%{transform:none;opacity:1}44%{transform:translate(4px,-7px) skewX(2deg);opacity:.35}70%{transform:translate(-5px,2px);opacity:.6}}
+@keyframes draw-string{from{stroke-dashoffset:100;opacity:.1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes fly{from{transform:translate(-58px,29px) rotate(-12deg);opacity:.15}70%{transform:translate(3px,-2px) rotate(3deg)}to{transform:none;opacity:1}}
+@keyframes seal{0%{opacity:0;transform:scale(1.66) rotate(-19deg)}43%{opacity:1;transform:scale(.88) rotate(-11deg)}67%{transform:scale(1.04) rotate(-11deg)}to{opacity:1;transform:scale(1) rotate(-11deg)}}
+@keyframes foil-pass{0%{opacity:0;transform:translateX(-95%)}36%{opacity:.8}100%{opacity:0;transform:translateX(80%)}}
+@keyframes catch-light{0%,100%{opacity:0}28%,58%{opacity:.84}}
+@keyframes trace-plate{from{stroke-dashoffset:.28}to{stroke-dashoffset:-1.01}}
+@keyframes corona{0%{transform:scale(.83);stroke-width:1.4}100%{transform:scale(1.28);stroke-width:.3}}
+@keyframes shade-in{from{opacity:0}to{opacity:1}}
+@keyframes shade-out{to{opacity:0}}
+@keyframes card-in{from{transform:translateY(12px) scale(.975);opacity:.3}to{transform:none;opacity:1}}
+@keyframes card-out{to{transform:translateY(9px) scale(.985)}}
+@keyframes line-in{from{transform:translateY(6px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes leaf-in{from{transform:translateX(64px);opacity:.48}to{transform:none;opacity:1}}
+@keyframes leaf-out{to{transform:translateX(42px)}}
+@keyframes mobile-in{from{transform:translateX(12%);opacity:.53}to{transform:none;opacity:1}}
+@keyframes mobile-out{to{transform:translateX(10%)}}
+@keyframes sheet-in{from{transform:translateY(34%)}to{transform:none}}
+@keyframes sheet-out{to{transform:translateY(24%)}}
+@keyframes tray-in{from{transform:translate(-50%,12px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@keyframes tray-out{to{transform:translate(-50%,8px);opacity:0}}
+/* Override older hover treatments too. No animated scroll on an OS or local opt-out. */
+.quiet-motion *,.quiet-motion ::before,.quiet-motion ::after{
+ animation:none!important;transition:none!important;scroll-behavior:auto!important
+}
+.quiet-motion .cover-card:hover .cover,.quiet-motion .cover-card:active .cover,
+.quiet-motion .btn:active,.quiet-motion .icon:active,.quiet-motion .chip:active,.quiet-motion .plus:active,
+.quiet-motion .assignment:is(:hover,:active) .packet-print{transform:none!important}
+.quiet-motion .assignment:is(:hover,:active) .packet-folder:after{transform:rotate(1deg)}
+.quiet-motion .snippet mark{background:#f8daa0}

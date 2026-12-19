@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.zip binary
+*.png binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.woff2 binary
+*.onnx binary
+*.sh text eol=lf
+public/notices/* -text

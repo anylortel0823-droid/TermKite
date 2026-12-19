@@ -1,0 +1,166 @@
+<svg viewBox="0 0 900 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title>TermKite · 草木，弦乐，拱廊，实验，天平，经纬</title>
+  <defs>
+    <clipPath id="tile"><path d="M0 0H300V300H0Z"/></clipPath>
+    <clipPath id="orb"><circle cx="131" cy="167" r="114"/></clipPath>
+    <pattern id="etch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M0 0V7" stroke="#fbeac2" stroke-width="2.6"/>
+    </pattern>
+    <pattern id="ribs" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#122d42" stroke-width="2.8"/>
+    </pattern>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" seed="47" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncR type="linear" slope="2.5" intercept="-.75"/><feFuncG type="linear" slope="2.5" intercept="-.75"/><feFuncB type="linear" slope="2.5" intercept="-.75"/></feComponentTransfer>
+    </filter>
+    <g id="leaf">
+      <path d="M0 0Q-74-32-76-96-17-94 0 0" fill="currentColor"/>
+      <path d="M0 0Q-38-44-76-96-18-94 0 0" fill="#122e39" opacity=".22"/>
+      <path d="M0 0-76-96M-26-34l-25-7m13-10-25-8m13-7-22-9m48 44-1-25m-12 8-2-25m-11 8-1-18" fill="none" stroke="#174441" stroke-width="1.3"/>
+    </g>
+    <g id="star"><path d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z"/></g>
+    <g id="note" fill="#f6deb3">
+      <path d="M5-54h4V0H5z"/><ellipse rx="13" ry="8" cx="-3" cy="0" transform="rotate(-20)"/>
+    </g>
+    <g id="pan">
+      <path d="m-48 96 48-94 48 94Z" stroke="#ffebb7" stroke-width="3" fill="none"/>
+      <path d="M-54 94H54A60 60 0 0 1-54 94" fill="#f9d693"/>
+      <path d="M-45 99H42A60 60 0 0 1-45 99" fill="#cd552f"/>
+      <path d="M-57 92H57v5H-57Z" fill="#ffe8b7"/>
+      <circle r="7" fill="#ffd28d"/>
+    </g>
+  </defs>
+  <!-- A pressed branch and a block-printed sun. -->
+  <g clip-path="url(#tile)">
+    <path fill="#0a4e49" d="M0 0H300V300H0Z"/>
+    <circle cx="211" cy="78" r="72" fill="#dc5325"/>
+    <circle cx="56" cy="208" r="117" fill="#0b3341"/>
+    <path d="M0 150Q84 194 94 300H0" fill="url(#etch)" opacity=".6"/>
+    <g transform="rotate(13 152 156)">
+      <g fill="none" stroke="#fbdfa2" stroke-width="4">
+        <path d="M121 340Q111 149 184 27m-63 210 83-71m-67 2-28-73m41 27 56-60m-64 93-80-92"/>
+      </g>
+      <use xlink:href="#leaf" transform="translate(132 209) rotate(-18) scale(1.17 1.1)" color="#f7d989"/>
+      <use xlink:href="#leaf" transform="translate(123 254) scale(-1.36 1.1) rotate(-20)" color="#8eb69a"/>
+      <use xlink:href="#leaf" transform="translate(137 171) scale(-1.17 .9) rotate(-14)" color="#fce3ab"/>
+      <use xlink:href="#leaf" transform="translate(152 126) scale(.94 .9) rotate(11)" color="#acc4a0"/>
+      <use xlink:href="#leaf" transform="translate(171 69) scale(.7 .75) rotate(24)" color="#fadc92"/>
+      <use xlink:href="#leaf" transform="translate(127 290) scale(.86 .82) rotate(-11)" color="#bfd0a0"/>
+      <path d="M179 42Q180 2 226-22Q211 24 179 42Z" fill="#f9e9b0"/>
+      <g fill="#f9cb73"><circle cx="211" cy="54" r="10"/><circle cx="231" cy="68" r="8"/><circle cx="198" cy="71" r="6"/></g>
+    </g>
+    <g fill="#f9df9d"><use xlink:href="#star" x="40" y="60"/><use xlink:href="#star" x="260" y="234"/></g>
+  </g>
+  <!-- Strings. A single neck connects both halves of the resonator. -->
+  <g transform="translate(300)" clip-path="url(#tile)">
+    <path fill="#9b3525" d="M0 0H300V300H0Z"/>
+    <circle cx="86" cy="136" r="125" fill="#172e46"/>
+    <g stroke="#f5bd83" opacity=".46" fill="none" stroke-width="1.25">
+      <circle cx="86" cy="136" r="117"/><circle cx="86" cy="136" r="113"/><circle cx="86" cy="136" r="108"/>
+      <circle cx="86" cy="136" r="103"/><circle cx="86" cy="136" r="98"/><circle cx="86" cy="136" r="93"/>
+    </g>
+    <circle cx="86" cy="136" r="49" fill="#e48439"/>
+    <circle cx="86" cy="136" r="9" fill="#10273c"/>
+    <g stroke="#f6dfaa" stroke-width="1.6" fill="none">
+      <path id="staff" d="M-5 195Q59 201 99 143T211 63T345 33"/>
+      <use xlink:href="#staff" y="9"/><use xlink:href="#staff" y="18"/><use xlink:href="#staff" y="27"/><use xlink:href="#staff" y="36"/>
+    </g>
+    <use xlink:href="#note" x="27" y="212"/><use xlink:href="#note" x="78" y="188"/>
+    <path d="M32 158 87 134v10l-55 25Z" fill="#f6deb3"/>
+    <g transform="translate(179 208) rotate(23)">
+      <path d="M0-102C57-112 68-63 47-30Q32-6 58 19C101 54 69 115 0 110C-69 115-101 54-58 19Q-32-6-47-30C-68-63-57-112 0-102" fill="#efac56" stroke="#122941" stroke-width="7"/>
+      <path d="M0-99C-55-107-63-60-44-29Q-27-6-53 22C-98 68-37 112 0 108Z" fill="#fae3b3"/>
+      <path d="M-13-237H13L10-5H-10Z" fill="#192d43"/>
+      <path d="M-36 113-12 31H12L36 113Z" fill="#192d43"/>
+      <path d="M-23 11H23v7H-23Z" fill="#9f3c29"/>
+      <g stroke="#fff1c3" stroke-width="1.3"><path d="M-6-230V60M-2-230V60M2-230V60M6-230V60"/></g>
+      <path id="sound" d="M27-27Q16-34 24-39C42-41 14 23 39 25Q46 18 36 17C27 8 42-43 27-27" fill="#122c44"/>
+      <use xlink:href="#sound" transform="rotate(180)"/>
+    </g>
+    <path d="M36 320 323 78" stroke="#102c42" stroke-width="8"/><path d="M40 324 327 82" stroke="#f9e8be" stroke-width="3"/>
+  </g>
+  <!-- Section through a cloister, two repeating arches and a stair. -->
+  <g transform="translate(600)" clip-path="url(#tile)">
+    <path d="M0 0H300V300H0Z" fill="#244f65"/>
+    <circle cx="225" cy="62" r="46" fill="#ffcb73"/>
+    <path fill="#b94825" d="m0 87 72-49 128 63v210H0Z"/>
+    <path d="M0 77 78 38V300H0Z" fill="#f08845"/>
+    <path d="M78 300V38L-8 80M78 37 213 99" fill="none" stroke="#ffe0ab" stroke-width="4"/>
+    <path d="M102 301V150C102 75 186 111 186 170v131" fill="#162e46"/>
+    <path d="M125 300V162q0-45 36-47-34-11-49 13l-4 175" fill="url(#ribs)"/>
+    <path d="M152 300V175q0-46 34-44L280 99v201Z" fill="#e58047"/>
+    <path d="M184 300V178q0-49 40-55l88-38v215Z" fill="#f9e4b4"/>
+    <path d="M221 300V204q0-61 50-65 54 2 53 60v101Z" fill="#9e3521"/>
+    <path d="M252 300V193q1-40 33-51 44 20 39 73v85Z" fill="#173649"/>
+    <path d="M0 300 0 259 184 182v118" fill="#fce6ad"/>
+    <path d="m0 300 184-103v104Z" fill="#112e41"/>
+    <path d="M264 300H45V282H68V266H91V250H114V234H137V218H160V202H183V186H206V170H226V300" fill="#e46634"/>
+    <path d="M45 282H231M68 266H231M91 250H231M114 234H231M137 218H231M160 202H231M183 186H231M206 170H231" stroke="#ffe0a9" stroke-width="5"/>
+    <path d="M226 171V300H111Z" fill="#173549" opacity=".92"/>
+    <path d="M21 0V265M0 104H295" stroke="#ffedc4" opacity=".66"/>
+  </g>
+  <!-- Glassware and bond angles. -->
+  <g transform="translate(0 300)" clip-path="url(#tile)">
+    <path fill="#143956" d="M0 0H300V300H0Z"/>
+    <circle cx="94" cy="103" r="89" fill="#08787d"/>
+    <path d="M9 290 289 11M-10 246 256-20M65 310l246-247" stroke="#e7ce92" opacity=".4"/>
+    <g stroke="#edd89c" stroke-width="3" fill="none">
+      <path d="m8 120 37-22V56l38-23 38 23v43L83 120 45 98m76-42 43-25 48 29h44l29-25M79 40 51 57m64 4v30m-39 18L52 95"/>
+      <path d="m209 214 33-23 39 16 8 40-31 27-42-19Z"/>
+    </g>
+    <g fill="#e7652f">
+      <circle cx="44" cy="56" r="9"/><circle cx="121" cy="99" r="10"/><circle cx="164" cy="31" r="8"/>
+      <circle cx="254" cy="60" r="18"/><circle cx="281" cy="207" r="11"/><circle cx="258" cy="274" r="6"/>
+    </g>
+    <path d="M130 68v72L56 251q-11 22 15 22h158q26 0 15-22l-74-111V68" fill="#143448" stroke="#fae9b9" stroke-width="7"/>
+    <path d="M109 183q28-16 64 0l25 2 43 68q8 15-14 15H73q-22 0-14-15Z" fill="#ed6c31"/>
+    <path d="M113 183q18 17 61 0l26 4" stroke="#ffbf70" stroke-width="8" fill="none"/>
+    <path d="M142 73v70L70 255M113 73h74" stroke="#ffe9b5" fill="none" stroke-width="9"/>
+    <path d="M139 103h21m-21 11h11m-11 11h21m-21 11h11" stroke="#ffe9b5" stroke-width="2"/>
+    <g fill="#fee69f"><circle cx="193" cy="239" r="12"/><circle cx="139" cy="214" r="9"/><circle cx="156" cy="247" r="5"/><circle cx="174" cy="164" r="5"/><circle cx="162" cy="140" r="4"/></g>
+    <use xlink:href="#star" x="244" y="118" fill="#fee69f"/>
+  </g>
+  <!-- A balance silhouetted against the sun. -->
+  <g transform="translate(300 300)" clip-path="url(#tile)">
+    <path fill="#513049" d="M0 0H300V300H0Z"/>
+    <circle cx="157" cy="129" r="106" fill="#b5432c"/>
+    <path fill="#2c253a" d="M0 185 300 71v229H0Z"/>
+    <path fill="url(#etch)" opacity=".52" d="M0 239 300 145v49L0 285Z"/>
+    <path fill="#fce4ac" d="M148 28h8l4 186 35 13v9h-86v-9l35-13Z"/>
+    <path d="M151 23q-3-23 15 9l-14 14-12-14Z" fill="#f4aa43"/>
+    <path d="M27 87 269 51v8L27 95Z" fill="#fadd9c"/>
+    <use xlink:href="#pan" x="68" y="85"/><use xlink:href="#pan" x="232" y="62"/>
+    <circle cx="152" cy="72" r="16" fill="#572d42" stroke="#fee6b2" stroke-width="4"/>
+    <circle cx="152" cy="72" r="6" fill="#e97232"/>
+    <path d="M49 236H253V258H49a11 11 0 0 1 0-22" fill="#f7ba6d"/>
+    <path d="M91 241H252V253H91Z" fill="#fde7b4"/>
+    <path d="M26 260H245a15 15 0 0 1 0 30H26Z" fill="#ba4a32"/>
+    <path d="M26 265H198V286H26Z" fill="#f9dda0"/>
+    <path d="M40 270h146M40 275h125M105 247h147" stroke="#905232"/>
+    <use xlink:href="#star" x="35" y="45" fill="#fce4ac"/>
+  </g>
+  <!-- Polar map, meridians, compass. -->
+  <g transform="translate(600 300)" clip-path="url(#tile)">
+    <path fill="#c24827" d="M0 0H300V300H0Z"/>
+    <path d="M0 180 300 48v259H0Z" fill="#f1a153"/>
+    <path d="M0 241 300 109v49L0 290Z" fill="url(#etch)"/>
+    <g transform="rotate(-21 131 167)" clip-path="url(#orb)">
+      <circle fill="#114b61" cx="131" cy="167" r="114"/>
+      <path d="M28 101 54 69 97 64 116 73 98 98 106 107 87 111 89 127 71 129 66 144 74 167l13-1 9 13 12-7 34 23 14 25-19 25-18 27-27-8-7-35-20-15 2-25-23-14-16-20ZM125 70l39-11 21 10-34 34-15-9Zm62 49 42-36 34 64-12 23-30-23-22 5-17-14 16-10-23 3-8-9Zm-3 37 22-4 17 19 25 7-12 28-12 19-14-8-4-22-22-1-17-11 2-13Z" fill="#f5d697"/>
+      <g fill="none" stroke="#fff1b8" stroke-width="1.45" opacity=".84">
+        <circle cx="131" cy="167" r="113"/>
+        <ellipse cx="131" cy="167" rx="90" ry="113"/>
+        <ellipse cx="131" cy="167" rx="44" ry="113"/>
+        <path d="M131 39v273M4 167h252M5 111q122 38 256 0M4 223q123-38 254 0M5 64q123 83 256 0M5 266q123-66 256 0"/>
+      </g>
+    </g>
+    <path d="M28 248Q181 206 240 65M54 40l112 245" stroke="#fce8bf" stroke-dasharray="6 4" stroke-width="2" fill="none"/>
+    <g transform="translate(238 64) rotate(12)">
+      <circle r="41" stroke="#fce2af" stroke-width="3" fill="#152e45"/>
+      <path d="M0-60 10-10 56 0 10 10 0 60-10 10-56 0-10-10Z" fill="#fce8b1"/>
+      <path d="M0-60V0l10-10ZM0 0v60l-10-50ZM0 0h56L10 10ZM0 0h-56l46-10Z" fill="#c34923"/>
+    </g>
+  </g>
+  <path d="M0 0H900V600H0Z" filter="url(#paper)" opacity=".31" style="mix-blend-mode:overlay"/>
+</svg>

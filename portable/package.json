@@ -1,0 +1,26 @@
+{
+  "name": "termkite-portable",
+  "private": true,
+  "version": "1.1.0-portable.1",
+  "scripts": {
+    "build": "vue-tsc --noEmit && node build.mjs",
+    "test": "node test/exchange.cjs",
+    "test:browser": "node test/offline.cjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.5.1",
+    "fflate": "0.8.4",
+    "lucide-vue-next": "0.544.0",
+    "onnxruntime-web": "1.23.2",
+    "pdfjs-dist": "6.5.438",
+    "vue": "3.5.22"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.3",
+    "esbuild": "0.27.7",
+    "playwright-core": "1.56.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.1",
+    "vue-tsc": "3.1.5"
+  }
+}

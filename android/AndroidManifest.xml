@@ -1,0 +1,27 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.shelf.bookcase" android:versionCode="11002" android:versionName="1.1.0-beta.2">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <application android:name="cn.shelf.ShelfApp" android:label="TermKite" android:theme="@style/ShelfTheme"
+        android:icon="@drawable/ic_shelf" android:allowBackup="false" android:usesCleartextTraffic="false"
+        android:extractNativeLibs="true" android:fullBackupContent="false" android:supportsRtl="true">
+        <activity android:name="cn.shelf.MainActivity" android:exported="true" android:launchMode="singleTask"
+            android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity-alias android:name=".Receive" android:targetActivity="cn.shelf.MainActivity"
+            android:label="保存到 TermKite" android:exported="true" android:icon="@drawable/ic_shelf">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+        </activity-alias>
+        <provider android:name="cn.shelf.ReadOnly" android:authorities="cn.shelf.bookcase.out"
+                  android:exported="false" android:grantUriPermissions="true"/>
+    </application>
+</manifest>

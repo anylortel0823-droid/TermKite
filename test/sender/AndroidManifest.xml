@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.shelf.synthetic">
+  <application android:label="虚构课程 · 发送端" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <activity android:name=".Send" android:exported="true"/>
+    <activity android:name=".CheckDoc" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+        <data android:mimeType="application/zip"/>
+      </intent-filter>
+      <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="*/*"/></intent-filter>
+    </activity>
+    <provider android:name=".Fixtures" android:authorities="cn.shelf.synthetic.fixtures" android:exported="false" android:grantUriPermissions="true"/>
+  </application>
+</manifest>

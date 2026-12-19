@@ -1,0 +1,170 @@
+/* Evening reading. Original covers, page scans, pictures and type-specific
+   icons stay on their own paper, rather than inheriting theme colours. */
+.day-night{color:var(--sky);margin-left:-10px;border-radius:50%}
+.day-night svg{stroke-width:1.75}
+.moon-cut{display:none}
+@media(min-width:761px){
+ .dateline:after{display:none}
+ header .day-night{margin-left:-12px;margin-right:-9px}
+ header .day-night:hover{background:#e8e9e0}
+}
+@media(max-width:760px){
+ header .day-night{margin-inline:-5px -6px}
+ header.searching .day-night{display:none}
+}
+@media(max-width:359px){header .day-night{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+ ::view-transition-new(root){animation:turn-light .42s cubic-bezier(.3,.68,.27,1) both}
+ .quiet-motion::view-transition-new(root){animation:none!important}
+ .doc-title .icon.star svg{animation:press-ink .34s var(--fold)}
+}
+@keyframes turn-light{
+ from{clip-path:circle(0 at var(--sun-x) var(--sun-y))}
+ to{clip-path:circle(146vmax at var(--sun-x) var(--sun-y))}
+}
+
+:root.night{
+ color-scheme:dark;
+ --paper:#122330; --white:#1c3241; --ink:#f0eada; --sky:#f4ead1; --green:#a9d7e0;
+ --muted:#b1c2c9; --quiet:#aababf; --page-rule:#374853; --line:#3a4d59;
+ --warm:#233945; --dark:#fff0ce; --wash:#223e44;
+ --red:#fe9265; --rust:#ffa87c; --sea:#8ed5be;
+ --dusk:#192f3f;--hearth:#f3d29b;--key:#ed9067;
+ color:var(--ink);background:var(--paper)
+}
+.night body,.night .app,.night main{background:var(--paper)!important}
+.night ::selection{color:#fff0d6;background:#405965}
+.night ::-webkit-scrollbar-thumb{background-color:#536675}
+.night button:focus-visible,.night article:focus-visible{outline-color:#ffb384}
+.night .sidebar{
+ background:#0c1a26;border-right:1px solid #33404a;--sky:#163348;
+ --red:#b43d1f;--rust:#a3341b;--nav-paper:#ffeed3
+}
+.night .sidebar .device-icon i{box-shadow:0 0 0 2px #0c1a26}
+.night .sidebar .warning:not(.active){color:#ffb291}
+.night .sidebar button.active,.night .sidebar button.active:hover{background:#f1dfbd}
+.night .heading h1,.night h2,.night h3,.night .section-title,.night .shortcuts b,
+.night .panel-head h2,.night .doc-title h2,.night .stat-book b{color:#f8eedb}
+.night header .search-box,.night .search-box input::placeholder,.night .header-status,
+.night .dateline,.night .sync-badge,.night .privacy,.night .review-date,.night .label,.night .form label,
+.night .hand-explain,.night .confirm p,.night .review-title .text-btn,.night .pair-card p,.night .stat-book span{color:#bfced1}
+.night header .search-box.current{background:#1c3344}
+.night .search-box input{color:var(--ink);background:none}
+.night kbd{color:#b4c5c7;border-color:#485962}
+.night .day-night{color:var(--hearth)}
+.night .device-icon i,.night .sync-badge i{background:#a6b3ba}
+.night .device-icon i.on,.night .sync-badge i.on{background:#89dab8}
+.night .bottom{background:#10202d;border-color:#44505a}
+.night .bottom button{color:#b2c1c7}
+.night .bottom button.active{color:#ffdfb2}
+.night .bottom button.plus{background:#c04b29;color:#fff3d6}
+.night .btn,.night .form input,.night .form textarea,.night textarea,.night input:not(.main-search),
+.night .name-line span,.night .name-line input{color:#f5ead6;background:#1d3443;border-color:#546572}
+.night input::placeholder,.night textarea::placeholder{color:#a9b6bd}
+.night input:focus,.night textarea:focus,.night .name-line span:focus-within{border-color:var(--hearth)}
+.night .order select{color:#b9c7cc}
+.night .order option{color:var(--ink);background:var(--dusk)}
+.night .btn.primary{background:var(--hearth);border-color:var(--hearth);color:#132532}
+.night header .btn.primary,.night .welcome .btn.primary,
+.night .submission-record:not(.done) .btn{color:#241c18;background:var(--key);border-color:var(--key)}
+.night .btn.red{background:#ad3f2d;border-color:#aa573f}
+.night .switch{border-color:var(--line)}
+.night .switch button.active,.night .check.chosen{background:#f3daae;color:#1a3341}
+.night .check{border-color:#647883;background-color:#223747}
+.night .check.chosen{background:#f3daae;border-color:#f3daae}
+.night .toggle{background:#62717d}
+.night .toggle.on{background:#3d9079}
+.night .form .choice,.night .choice,.night .chip,.night .suggest,
+.night .full-image,.night .document .media,.night .body-sample,.night .url,.night .stat-book,.night .pair-card{background:#213846;color:#dfebed;border-color:var(--line)}
+.night .row.selected,.night .choice.selected,.night .pick-list button:has(.chosen){background:#25454b;color:#fff4e3}
+.night .choice.selected{border-color:#659b93}
+.night .pair-state>span,.night .shortcuts button>svg:first-child,.night .panel-add .menu>button>svg:first-child{background:#284354;color:#c1dbe1;box-shadow:none}
+.night .page-inbox .shortcuts button:first-child>svg:first-child,
+.night .panel-add .menu>button:first-child>svg:first-child{background:#493630;color:#ffb085}
+.night .shortcuts button+button{border-color:var(--line)}
+.night .menu>button{border-color:#354957}
+.night .menu>button>svg:last-child,.night .shortcuts button>svg:last-child,.night .assignment>svg{color:#94abb3}
+.night .panel,.night .card,.night .handin{background:#152837;color:var(--ink);border-color:var(--page-rule)}
+.night .panel-head{background:#1a3040}
+.night .panel-head:before{opacity:.05}
+.night .shade{background:#040d17a6}
+.night .shade.above{background:#020c17b3}
+.night .motion-choice[aria-checked=true] i{background:#3d9079}
+.night .swatches button.picked{color:#ffc496}
+.night .stat-book,.night .pair-card{border-top-color:#cc9569}
+.night .review-title{background:#223846;border-bottom-color:#6c797a}
+.night .review-title:before{background-image:linear-gradient(#dac79c14 1px,transparent 1px),linear-gradient(90deg,#dac79c14 1px,transparent 1px)}
+.night .proof-sheet{background:#1d3444;border-color:#52616a;box-shadow:0 2px #263d4c,0 3px #566169}
+.night .submission-record,.night .review-warning,.night .strip.warning{background:#493932;color:#ffddbf;border-color:#735542}
+.night .submission-record.done{background:#1f433f;color:#a9e2c9}
+.night .submission-record p,.night .review-warning p{color:#d4e2df}
+.night .submission-record .postmark{color:#9ee3ca;mix-blend-mode:normal}
+.night .ticket{--stub:#aa4427;background:#203e52;box-shadow:0 0 0 1px #3a5564}
+.night .ticket.plain{--stub:#375369}
+.night .ticket.check,.night .ticket.late,.night .ticket.changed{--stub:#933424}
+.night .ticket.done{--stub:#236653}
+.night .ticket .stub-body .btn{background:#f1d9b0;color:#143044}
+.night .ticket .stub-body .btn:hover{background:#ffedcd}
+.night .toast,.night .batch{background:#253f52;color:#fff8e9;box-shadow:0 0 0 1px #657d90,0 6px 22px #07172587}
+.night .toast.bad{background:#743822}
+.night .batch .text-btn{color:#ade3ce}
+.night .table-head{background:#1b303e;color:#c3d0d5}
+.night .filters button,.night .task-nav button,.night .task-nav b{color:#b3c5cc}
+.night .filters button.active,.night .task-nav button.active{color:#fff0cf}
+.night .task-nav button.active b{color:var(--red)}
+.night .row-sub .chosen-text,.night .row-sub .variant{color:var(--rust)}
+.night .row-stat svg,.night .cover-card>div:last-child span:last-child:not(:only-child){color:#9ed5bf}
+.night .file-icon{filter:brightness(.91)}
+.night .grid .row{background:#1a2f3d;border-color:var(--page-rule)}
+.night .grid .thumb,.night .grid .row-actions{background:#253c4a}
+.night .snippet{color:#dbe3e4}
+.night .snippet b{background:#234a48;color:#bce8d6}
+.night mark{color:#382617}
+.night .snippet mark{color:#332109}
+.night .row,.night .shortcuts button,.night .edition{border-color:var(--page-rule)}
+.night .illustrated .vignette{color:#dfd6c0}
+.night .v-sun{fill:#f6d291}
+.night .moon-cut{display:block}
+.night .lamplight{opacity:.5;fill:#edaf59}
+.night .cover-card .cover strong{color:#142d42}
+.night .cover-card .cover{filter:brightness(.93)}
+.night .cover-card::before{box-shadow:0 7px 19px -5px #050c16c7}
+.night .packet-folder{filter:brightness(.93)}
+.night .bookplate{border-color:#f3e8d5}
+.night .next-task{background:#243a48;color:#fff1d4;box-shadow:inset 0 1px #434f53,inset 0 -1px #434f53}
+.night .next-task time{color:#f1cf8f}
+.night .next-task.late time{color:#ffad81}
+.night .next-task.late{background:#45352f}
+.night .page-inbox:not(.opening) .heading,.night .welcome{background:#1d3444;box-shadow:inset 0 0 0 1px #ffefc411}
+.night .welcome .art,.night .page-inbox .heading .small-print{
+ mix-blend-mode:normal;filter:none
+}
+.night .welcome .art:after,.night .heading .small-print:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(#4b395bcb,#e2925a86 55%,#39285475);
+ mix-blend-mode:multiply
+}
+.night .welcome .art,.night .small-print{isolation:isolate}
+.night .welcome .art img,.night .small-print img{filter:brightness(.87) saturate(1.1)}
+.night .opening-top h1,.night .page-inbox h1{color:#fff2d9}
+.night .opening-copy .issue-date,.night .opening-copy .text-btn,.night .page-inbox .heading .compact{color:#ffcc91}
+.night .welcome .opening-copy p,.night .page-inbox .heading p{color:#d3ddd9}
+.night .page-inbox .heading .compact{background:none}
+.night .welcome .btn:not(.primary){color:#f6dfbc;background:#193244;border-color:#b8b69f}
+.night .welcome:before{background-image:linear-gradient(#f6d39f0c 1px,transparent 1px),linear-gradient(90deg,#f6d39f0c 1px,transparent 1px)}
+.night .book-empty .art,.night .lookup-print .art{filter:brightness(.8) saturate(.87);box-shadow:none}
+@media(max-width:760px){
+ .night .welcome{background:none;box-shadow:none}
+ .night .page-inbox .heading .small-print{mask-image:linear-gradient(90deg,transparent,#000 46%)}
+}
+@media(hover:hover){
+ .night .app .btn:hover:not(:disabled),.night .icon:hover,.night .menu>button:hover,.night .assignment:hover,
+ .night .row:hover,.night .shortcuts button:hover,.night .edition:hover,.night .next-task:hover,.night .proof-sheet:hover,
+ .night .pick-list button:hover,.night .link-row:hover,.night .pair-card button:hover{background-color:#284351;color:#fff3da}
+ .night .app .btn.primary:hover:not(:disabled),.night .ticket .stub-body .btn:hover{background:#ffe1aa;color:#142639;border-color:#ffe1aa}
+ .night .app .btn.red:hover:not(:disabled){background:#893424;border-color:#b55b45}
+ .night .filters button:hover{color:#ffac81}
+ .night .sidebar button:not(.active):hover{background:#fff1;color:#fff}
+}
+.night .row:active,.night .menu>button:active,.night .assignment:active,.night .shortcuts button:active{background-color:#294655}

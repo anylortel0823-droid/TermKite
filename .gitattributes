@@ -1,2 +1,28 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.nsi text eol=crlf
+*.svg text eol=lf
+*.onnx binary
+*.gif binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+*.ico binary
+*.woff2 binary
+*.pdf binary
+*.xls binary
+*.xlsx binary
+*.docx binary
+*.pptx binary
+*.py text eol=lf
+# Preserve verbatim resources in both checkouts and source archives.
+ui/index.html -text whitespace=cr-at-eol
+windows/shelf.manifest -text whitespace=cr-at-eol
+test/fixtures/** binary
+notices/** -text -whitespace
+
+*.zip binary
+portable/test/fixtures/** binary
+portable/public/notices/** -text -whitespace
